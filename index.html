@@ -3,73 +3,76 @@
 <head>
 <meta charset="utf-8">
 <title>Trikampio skaičiuoklė (a ir b)</title>
-<meta name="claude:search" content="Skaičiuoklė didžiojo trikampio matmenims a ir b rasti iš trijų išmatavimų x, y ir z, kur z yra mažojo priešpriešinio trikampio aukštis. Rezultatas suapvalinamas iki sveikų milimetrų ir iš karto parodomas ant brėžinio su matmenų linijomis. Brėžinį galima atsisiųsti kaip SVG arba PNG. Panašu į panašių trikampių skaičiuoklę braižytojams.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <style>
 :root{
   --bg:#eceff3;--card:#fbfcfd;--ink:#1d2733;--muted:#5d6a78;--line:#c9d1da;
-  --big:#0b5cad;--big-soft:#d6e6f7;--err:#b3261e;
+  --big:#0b5cad;--big-soft:#d6e6f7;--small:#b8501a;--small-soft:#f6ddcd;--err:#b3261e;
   color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#10161d;--card:#18212b;--ink:#e6ebf0;--muted:#98a5b3;--line:#303c49;
-    --big:#6bb0f7;--big-soft:#1b3047;--err:#ff8a80;
+    --big:#6bb0f7;--big-soft:#1b3047;--small:#f0975a;--small-soft:#40281a;--err:#ff8a80;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#10161d;--card:#18212b;--ink:#e6ebf0;--muted:#98a5b3;--line:#303c49;
-  --big:#6bb0f7;--big-soft:#1b3047;--err:#ff8a80;
+  --big:#6bb0f7;--big-soft:#1b3047;--small:#f0975a;--small-soft:#40281a;--err:#ff8a80;
   color-scheme:dark;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:640px;margin:0 auto;padding:28px 18px 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 40px}
 h1{font:600 28px/1.15 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;margin:0 0 6px;letter-spacing:.2px}
+h2{font:600 18px/1.2 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;margin:0}
 .sub{margin:0 0 22px;color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
-.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
 label{display:block;font-weight:600;font-size:15px}
 label small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.3;margin-top:1px;min-height:34px}
 input{width:100%;margin-top:6px;padding:10px 10px;font-size:20px;line-height:1.2;font-weight:500;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px}
 input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--big);outline-offset:2px}
 .unit{color:var(--muted);font-size:13px;margin-top:10px}
 #err{color:var(--err);min-height:22px;margin:10px 0 0;font-size:14px}
-#fig svg{display:block;width:100%;height:auto}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figs .panel{margin-bottom:0}
+.cap{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.fig svg{display:block;width:100%;height:auto}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.actions[hidden]{display:none}
-#msg{color:var(--muted);font-size:13px}
-.main{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#msg{color:var(--err);font-size:13px}
+.results{margin-top:14px}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
 .res{border-left:4px solid var(--big);padding:4px 0 4px 12px}
 .res .k{color:var(--muted);font-size:14px}
 .res .v{font:600 34px/1.1 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;word-break:break-word}
 .res .v span{font-size:16px;color:var(--muted);font-weight:500;margin-left:4px}
 button{font-size:13px;font-weight:500;font-family:inherit;color:var(--big);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
 .res button{margin-top:6px;padding:4px 10px}
-button:hover{border-color:var(--big)}
+button:hover:not(:disabled){border-color:var(--big)}
 .extra{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:var(--muted);font-size:14px}
 .extra b{color:var(--ink);font-size:18px;font-weight:600}
 details{color:var(--muted);font-size:14px}
 summary{cursor:pointer;color:var(--ink);font-weight:500}
 details p{margin:8px 0 0}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ink)}
+@media (max-width:860px){
+  .figs{grid-template-columns:1fr}
+}
 @media (max-width:480px){
-  .inputs{grid-template-columns:1fr}
+  .inputs,.main{grid-template-columns:1fr}
   label small{min-height:0}
-  .main{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <main>
   <h1>Trikampio skaičiuoklė</h1>
-  <p class="sub">Įvesk x, y ir z, o skaičiuoklė iš karto parodys didžiojo trikampio matmenis ant brėžinio.</p>
+  <p class="sub">Įvesk x, y ir z, o skaičiuoklė iš karto parodys didžiojo trikampio matmenis.</p>
 
   <section class="panel">
     <div class="inputs">
@@ -81,16 +84,25 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
     <div id="err" role="alert"></div>
   </section>
 
-  <section class="panel">
-    <div id="fig"></div>
-    <div class="actions" id="dl" hidden>
-      <button type="button" id="dlSvg">Atsisiųsti SVG</button>
-      <button type="button" id="dlPng">Atsisiųsti PNG</button>
-      <span id="msg" role="status"></span>
-    </div>
-  </section>
+  <div class="figs">
+    <section class="panel">
+      <h2>Patikra</h2>
+      <div class="cap">Su mažuoju trikampiu, rodomi įvesti matmenys</div>
+      <div class="fig" id="figCheck"></div>
+    </section>
+    <section class="panel">
+      <h2>Brėžinys</h2>
+      <div class="cap">Tik didysis trikampis, rodomi a ir b</div>
+      <div class="fig" id="figMain"></div>
+      <div class="actions">
+        <button type="button" id="dlSvg">Atsisiųsti SVG</button>
+        <button type="button" id="dlPng">Atsisiųsti PNG</button>
+        <span id="msg" role="status"></span>
+      </div>
+    </section>
+  </div>
 
-  <section class="panel">
+  <section class="panel results">
     <div class="main">
       <div class="res"><div class="k">Aukštis</div><div class="v"><b id="ra">–</b><span>mm</span></div><button type="button" data-copy="ra">Kopijuoti</button></div>
       <div class="res"><div class="k">Pagrindas</div><div class="v"><b id="rb">–</b><span>mm</span></div><button type="button" data-copy="rb">Kopijuoti</button></div>
@@ -107,7 +119,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
 <script>
 (function(){
   var $ = function(id){return document.getElementById(id)};
-  var ids = ["x","y","z"], last = null, dl = null;
+  var ids = ["x","y","z"], last = null;
   var VW = 600, VH = 250;
 
   function parse(s){
@@ -116,37 +128,78 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
   }
   function setText(id,t){$(id).textContent = t}
 
-  function build(a, b, k){
+  /* ---------- SVG pagalbinės funkcijos ---------- */
+  function ln(k,x1,y1,x2,y2,w){
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="fill:none;stroke:'+k.ink+';stroke-width:'+(w||1)+'"/>';
+  }
+  function tick(k,x,y){ return ln(k,x-5,y+5,x+5,y-5); }
+  function txt(k,x,y,t,rot){
+    return '<text x="'+x+'" y="'+y+'" font-family="Barlow,Arial,Helvetica,sans-serif" font-size="17" text-anchor="middle" style="fill:'+k.ink+'"'
+      + (rot ? ' transform="rotate(-90 '+x+' '+y+')"' : '') + '>' + t + '</text>';
+  }
+  function open(k){
+    var o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+VW+' '+VH+'" width="'+VW+'" height="'+VH+'">';
+    if (k.bg) o += '<rect width="'+VW+'" height="'+VH+'" style="fill:'+k.bg+'"/>';
+    return o;
+  }
+  /* vertikalus matmuo: nuo y1 iki y2, ištraukos linijos nuo x0, matmens linija ties dx, tekstas ties tx */
+  function vdim(k,y1,y2,x0,dx,tx,label){
+    var d = dx < x0 ? -1 : 1;
+    return ln(k,x0+4*d,y1,dx+6*d,y1) + ln(k,x0+4*d,y2,dx+6*d,y2)
+      + ln(k,dx,y1,dx,y2) + tick(k,dx,y1) + tick(k,dx,y2)
+      + txt(k,tx,(y1+y2)/2,label,true);
+  }
+  /* horizontalus matmuo: nuo x1 iki x2, ištraukos nuo ya ir yb, matmens linija ties dy */
+  function hdim(k,x1,x2,ya,yb,dy,label){
+    return ln(k,x1,ya+4,x1,dy+6) + ln(k,x2,yb+4,x2,dy+6)
+      + ln(k,x1,dy,x2,dy) + tick(k,x1,dy) + tick(k,x2,dy)
+      + txt(k,(x1+x2)/2,dy+24,label,false);
+  }
+
+  /* ---------- Brėžinys su mažuoju trikampiu (patikra) ---------- */
+  function buildCheck(x,y,z,b,k){
+    var L=84, R=74, T=30, B=76;
+    var s = Math.min((VW-L-R)/y, (VH-T-B)/(x+z));
+    var w = y*s, hx = x*s, hz = z*s, bw = b*s;
+    var ox = L + ((VW-L-R)-w)/2, ex = ox + w, bx = ox + bw;
+    var y0 = T + ((VH-T-B)-(hx+hz))/2 + hx;
+    var ay = y0 - hx, fy = y0 + hz;
+    var o = open(k);
+    o += '<polygon points="'+ox+','+y0+' '+ox+','+ay+' '+bx+','+y0+'" style="fill:'+k.fill+';stroke:'+k.ink+';stroke-width:1.8;stroke-linejoin:round"/>';
+    if (z > 0) o += '<polygon points="'+bx+','+y0+' '+ex+','+y0+' '+ex+','+fy+'" style="fill:'+k.fill2+';stroke:'+k.ink+';stroke-width:1.8;stroke-linejoin:round"/>';
+    o += ln(k,ox,y0,ex,y0,1.8);
+    o += vdim(k,ay,y0,ox,ox-30,ox-38,Math.round(x));
+    if (z > 0) o += vdim(k,y0,fy,ex,ex+30,ex+48,Math.round(z));
+    o += hdim(k,ox,ex,y0,fy,fy+30,Math.round(y));
+    return o + '</svg>';
+  }
+
+  /* ---------- Brėžinys tik su dideliu trikampiu (atsisiuntimui) ---------- */
+  function buildMain(a,b,k){
     var L=84, R=40, T=34, B=76;
     var s = Math.min((VW-L-R)/b, (VH-T-B)/a);
     var w = b*s, h = a*s;
     var ox = L + ((VW-L-R)-w)/2, oy = T + ((VH-T-B)-h)/2 + h;
     var ay = oy - h, bx = ox + w;
-    var dx = ox - 30, dy = oy + 30;
-    var st = 'style="fill:none;stroke:'+k.ink+';stroke-width:1"';
-    var tk = function(x,y){return '<line '+st+' x1="'+(x-5)+'" y1="'+(y+5)+'" x2="'+(x+5)+'" y2="'+(y-5)+'"/>'};
-    var tx = 'font-family="Barlow,Arial,Helvetica,sans-serif" font-size="17" style="fill:'+k.ink+'" text-anchor="middle"';
-    var o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+VW+' '+VH+'" width="'+VW+'" height="'+VH+'">';
-    if (k.bg) o += '<rect width="'+VW+'" height="'+VH+'" style="fill:'+k.bg+'"/>';
+    var o = open(k);
     o += '<polygon points="'+ox+','+oy+' '+ox+','+ay+' '+bx+','+oy+'" style="fill:'+k.fill+';stroke:'+k.ink+';stroke-width:1.8;stroke-linejoin:round"/>';
-    // aukštis (a)
-    o += '<line '+st+' x1="'+(ox-4)+'" y1="'+ay+'" x2="'+(dx-6)+'" y2="'+ay+'"/>';
-    o += '<line '+st+' x1="'+(ox-4)+'" y1="'+oy+'" x2="'+(dx-6)+'" y2="'+oy+'"/>';
-    o += '<line '+st+' x1="'+dx+'" y1="'+ay+'" x2="'+dx+'" y2="'+oy+'"/>' + tk(dx,ay) + tk(dx,oy);
-    var tyc = (ay+oy)/2;
-    o += '<text '+tx+' x="'+(dx-8)+'" y="'+tyc+'" transform="rotate(-90 '+(dx-8)+' '+tyc+')">'+Math.round(a)+'</text>';
-    // pagrindas (b)
-    o += '<line '+st+' x1="'+ox+'" y1="'+(oy+4)+'" x2="'+ox+'" y2="'+(dy+6)+'"/>';
-    o += '<line '+st+' x1="'+bx+'" y1="'+(oy+4)+'" x2="'+bx+'" y2="'+(dy+6)+'"/>';
-    o += '<line '+st+' x1="'+ox+'" y1="'+dy+'" x2="'+bx+'" y2="'+dy+'"/>' + tk(ox,dy) + tk(bx,dy);
-    o += '<text '+tx+' x="'+((ox+bx)/2)+'" y="'+(dy+24)+'">'+Math.round(b)+'</text>';
+    o += vdim(k,ay,oy,ox,ox-30,ox-38,Math.round(a));
+    o += hdim(k,ox,bx,oy,oy,oy+30,Math.round(b));
     return o + '</svg>';
+  }
+
+  var live = {ink:"var(--ink)", fill:"var(--big-soft)", fill2:"var(--small-soft)", bg:null};
+  var file = {ink:"#000000", fill:"#e9eef5", fill2:"#ffffff", bg:"#ffffff"};
+
+  function setButtons(on){
+    $("dlSvg").disabled = !on; $("dlPng").disabled = !on;
   }
 
   function clearOut(msg){
     ["ra","rb","rc"].forEach(function(i){setText(i,"–")});
     $("err").textContent = msg || "";
-    $("fig").innerHTML = "";
+    $("figCheck").innerHTML = ""; $("figMain").innerHTML = "";
+    setButtons(false);
     last = null;
   }
 
@@ -161,11 +214,14 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
     var rc = Math.round(Math.sqrt(a*a + b*b));
     $("err").textContent = "";
     setText("ra", ra); setText("rb", rb); setText("rc", rc);
-    last = {ra:String(ra), rb:String(rb), a:a, b:b};
-    $("fig").innerHTML = build(a, b, {ink:"var(--ink)", fill:"var(--big-soft)", bg:null});
+    last = {ra:String(ra), rb:String(rb), a:a, b:b, x:x, y:y, z:z};
+    $("figCheck").innerHTML = buildCheck(x, y, z, b, live);
+    $("figMain").innerHTML = buildMain(a, b, live);
     setText("msg","");
+    setButtons(true);
   }
 
+  /* ---------- Kopijavimas ---------- */
   function copyText(t, btn){
     var done = function(){
       var o = btn.textContent; btn.textContent = "Nukopijuota";
@@ -182,19 +238,20 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
       navigator.clipboard.writeText(t).then(done, fallback);
     } else fallback();
   }
-
   document.querySelectorAll("[data-copy]").forEach(function(btn){
     btn.addEventListener("click", function(){
       if (last) copyText(last[btn.getAttribute("data-copy")], btn);
     });
   });
 
-  // Brėžinio atsisiuntimas
-  function fileSvg(){ return build(last.a, last.b, {ink:"#000000", fill:"#e9eef5", bg:"#ffffff"}); }
+  /* ---------- Atsisiuntimas ---------- */
   function fileName(ext){ return "trikampis_" + last.ra + "x" + last.rb + "." + ext; }
-  function report(err){
-    if (err && err.code === "declined") return setText("msg","");
-    setText("msg","Nepavyko atsisiųsti.");
+  function saveBlob(blob, name){
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
   }
   function toPng(svg, scale){
     return new Promise(function(res, rej){
@@ -210,22 +267,18 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(
     });
   }
   $("dlSvg").addEventListener("click", function(){
-    if (!last || !dl) return;
+    if (!last) return;
     setText("msg","");
-    dl.save({filename:fileName("svg"), data:fileSvg()}).catch(report);
+    saveBlob(new Blob([buildMain(last.a, last.b, file)], {type:"image/svg+xml"}), fileName("svg"));
   });
   $("dlPng").addEventListener("click", function(){
-    if (!last || !dl) return;
+    if (!last) return;
     setText("msg","");
-    toPng(fileSvg(), 3).then(function(blob){
-      return dl.save({filename:fileName("png"), data:blob});
-    }).catch(report);
+    var name = fileName("png");
+    toPng(buildMain(last.a, last.b, file), 3)
+      .then(function(blob){ saveBlob(blob, name); })
+      .catch(function(){ setText("msg","Nepavyko sukurti PNG."); });
   });
-  if (window.claude && window.claude.use){
-    window.claude.use("downloads").then(function(d){
-      if (d){ dl = d; $("dl").hidden = false; }
-    }).catch(function(){});
-  }
 
   try{
     var saved = JSON.parse(localStorage.getItem("trikampis"));
